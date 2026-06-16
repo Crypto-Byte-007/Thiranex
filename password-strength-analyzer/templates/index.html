@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Security Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🔐 Password Security Analyzer</h1>
+
+        <p class="subtitle">
+            Analyze password strength and generate secure passwords
+        </p>
+
+        <div class="input-group">
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password">
+
+            <button
+                class="toggle-btn"
+                onclick="togglePassword()">
+                👁
+            </button>
+
+        </div>
+
+        <div class="actions">
+
+            <button
+                class="primary-btn"
+                onclick="analyzePassword()">
+                Analyze Password
+            </button>
+
+            <button
+                class="secondary-btn"
+                onclick="generatePassword()">
+                Generate Password
+            </button>
+
+            <button
+                class="secondary-btn"
+                onclick="copyPassword()">
+                Copy Password
+            </button>
+
+        </div>
+
+        <div class="strength-section">
+
+            <div class="strength-header">
+
+                <span>Password Strength</span>
+
+                <span id="score">
+                    0/100
+                </span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div id="progress"></div>
+
+            </div>
+
+            <h2 id="strengthText">
+                Not Analyzed
+            </h2>
+
+        </div>
+
+        <div class="analysis-grid">
+
+            <div class="analysis-card">
+
+                <h3>Checklist</h3>
+
+                <ul id="checklist">
+
+                    <li id="length">
+                        ❌ Minimum 8 characters
+                    </li>
+
+                    <li id="upper">
+                        ❌ Uppercase letter
+                    </li>
+
+                    <li id="lower">
+                        ❌ Lowercase letter
+                    </li>
+
+                    <li id="number">
+                        ❌ Number
+                    </li>
+
+                    <li id="special">
+                        ❌ Special character
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="analysis-card">
+
+                <h3>Suggestions</h3>
+
+                <div id="feedback">
+
+                    Enter a password to begin analysis.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hash-section">
+
+            <h3>SHA-256 Hash</h3>
+
+            <textarea
+                id="hash"
+                readonly
+                placeholder="Hash will appear here">
+            </textarea>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script
+src="{{ url_for('static', filename='app.js') }}">
+</script>
+
+</body>
+</html>
